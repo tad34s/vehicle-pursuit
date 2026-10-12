@@ -1,62 +1,27 @@
-# Deep Reinforcment Learning Model for Self Driving in Amazon DeepRacer
+# Vehicle Pursuit: Self-Supervised Relative Pose Estimation
 
 
 
 
 ## Overview
-This repository contains the code and resources for developing a deep learning model aimed at enabling autonomous driving capabilities. The primary goal is to create a model capable of driving based on image input. The trained model is then deployed onto an Amazon DeepRacer vehicle for real-world testing. The training environment utilized for this project is a simulation built in Unity.
-This project is developed under FIT DataLab at CTU
+This repository contains a neural network that estimates a vehicle's position relative to the camera from a single image. It predicts the vehicle's planar position and heading (`x`, `y`, `theta`).
 
+The network is trained without ground-truth pose labels. Instead, it uses self-supervision: the predicted pose places a 3D mesh of the vehicle in the scene, and a differentiable renderer (PyTorch3D) draws the mesh's silhouette from the calibrated camera. The loss is the Dice loss between this rendered silhouette and the vehicle's segmentation mask in the input image. The pose estimate then drives a follower vehicle that pursues a leader in a Unity simulation.
 
-https://github.com/user-attachments/assets/da684805-6955-4464-866b-192f42635087
+![Depth network predictions on simulation images](docs/prediction.png)
 
+*Predictions on validation images from the simulation. Top: input image with the rendered silhouette at the predicted pose overlaid. Bottom: rendered silhouette (red), segmentation mask (blue) and their overlap (green).*
 
 ## Installation
-1. Clone the repository to your local machine:
+1. Clone the repository:
 
     ```bash
-    git clone https://github.com/ItsOKayCZ/self-driving
+    git clone https://github.com/tad34s/vehicle-pursuit
+    cd vehicle-pursuit
     ```
 
-2. Navigate to the project directory:
+2. Install the dependencies with [uv](https://docs.astral.sh/uv/) (Python 3.10, CUDA 12.1 builds of PyTorch and PyTorch3D):
 
     ```bash
-    cd self-driving
+    uv sync
     ```
-
-3. Create conda environment:
-
-    ```bash
-    conda env create --name yourenv --file=environment.yml
-    ```
-
-## Demonstration at the Open Days at FIT CTU
-
-
-Open Days FIT CTU | Demo
-:-: | :-:
-<img src="https://github.com/user-attachments/assets/8c4ca63e-f98d-41e4-bf67-03a45367a3ab" height="700"> | <video src='https://github.com/user-attachments/assets/fb21d454-1a7a-45b3-866b-6a2272fab3c0' height="700">
-
-
-
-
-
-
-## Contributors
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/tad34s" style="display: flex; justify-content: center; align-items: center;">
-        <img src="https://github.com/tad34s.png?size=128" />
-        <p>Tadeáš Báča</p>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/ItsOKayCZ" style="display: flex; justify-content: center; align-items: center;">
-        <img src="https://github.com/itsokaycz.png?size=128" />
-        <p>Oldřich Krupauer</p>
-      </a>  
-    </td>
-  </tr>
-</table>
-
