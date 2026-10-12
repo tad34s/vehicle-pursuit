@@ -10900,6 +10900,7 @@ GameObject:
   - component: {fileID: 6282186034757043640}
   - component: {fileID: 7970076265675784750}
   - component: {fileID: 4633599328643637399}
+  - component: {fileID: 2888127290955259942}
   - component: {fileID: 4133665731673211277}
   m_Layer: 0
   m_Name: AgentFollower
@@ -10973,7 +10974,7 @@ MonoBehaviour:
   MaxStep: 0
   parentCheckpoint: {fileID: 0}
   currentCheckpoint: 0
-  carController: {fileID: 6282186034757043643}
+  carController: {fileID: 2888127290955259942}
   carCamera: {fileID: 6282186036672718647}
   rBody: {fileID: -1987677041437309144}
   carLeader: {fileID: 0}
@@ -11044,11 +11045,11 @@ MonoBehaviour:
     VectorObservationSize: 6
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 02000000020000000200000002000000
-    VectorActionSize: 02000000020000000200000002000000
+      m_NumContinuousActions: 2
+      BranchSizes: 
+    VectorActionSize: 02000000
     VectorActionDescriptions: []
-    VectorActionSpaceType: 0
+    VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
   m_Model: {fileID: 0}
   m_InferenceDevice: 0
@@ -11073,8 +11074,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Camera: {fileID: 6282186036672718647}
   m_SensorName: CameraSensor
-  m_Width: 128
-  m_Height: 128
+  m_Width: 512
+  m_Height: 512
   m_Grayscale: 0
   m_ObservationType: 0
   m_RuntimeCameraEnable: 0
@@ -11092,6 +11093,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60f07460b9e2c9547aff4d2f4c12bf14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2888127290955259942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6282186036658918038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c94fd0c4d9443e6348900a62906cdb07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxSpeed: 30
+  maxReverseSpeed: 20
+  accelerationMultiplier: 3
+  maxSteeringAngle: 20
+  steeringSpeed: 10
+  brakeForce: 600
+  decelerationMultiplier: 1
+  handbrakeDriftMultiplier: 0
+  useControls: 0
+  bodyMassCenter: {x: 0, y: 0, z: 0}
+  frontLeftMesh: {fileID: 6282186034747460593}
+  frontLeftCollider: {fileID: 6282186035272500274}
+  frontRightMesh: {fileID: 6282186035612197117}
+  frontRightCollider: {fileID: 6282186035657605405}
+  rearLeftMesh: {fileID: 6282186034724044169}
+  rearLeftCollider: {fileID: 6282186035000444791}
+  rearRightMesh: {fileID: 6282186035755541268}
+  rearRightCollider: {fileID: 6282186035318932182}
+  useEffects: 0
+  RLWParticleSystem: {fileID: 0}
+  RRWParticleSystem: {fileID: 0}
+  RLWTireSkid: {fileID: 0}
+  RRWTireSkid: {fileID: 0}
+  useUI: 0
+  carSpeedText: {fileID: 0}
+  useSounds: 0
+  carEngineSound: {fileID: 0}
+  tireScreechSound: {fileID: 0}
+  useTouchControls: 0
+  throttleButton: {fileID: 0}
+  reverseButton: {fileID: 0}
+  turnRightButton: {fileID: 0}
+  turnLeftButton: {fileID: 0}
+  handbrakeButton: {fileID: 0}
+  carSpeed: 0
+  isDrifting: 0
+  isTractionLocked: 0
+  steeringAxis: 0
+  deceleratingCar: 0
 --- !u!114 &4133665731673211277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11133,8 +11185,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6282186036672718645}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.21938361, y: 0.0000014600741, z: -0.0000016045987, w: 0.9756387}
-  m_LocalPosition: {x: 0.000009683395, y: 2.3634193, z: 2.241378}
+  m_LocalRotation: {x: 0.2164396, y: 0, z: 0, w: 0.97629607}
+  m_LocalPosition: {x: 0, y: 2, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11147,7 +11199,7 @@ Camera:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6282186036672718645}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
   m_BackGroundColor: {r: 0, g: 0.81960785, b: 0.5294118, a: 0}
@@ -11155,7 +11207,7 @@ Camera:
   m_GateFitMode: 2
   m_FOVAxisMode: 0
   m_Iso: 200
-  m_ShutterSpeed: 0.005
+  m_ShutterSpeed: 5
   m_Aperture: 16
   m_FocusDistance: 10
   m_FocalLength: 50
@@ -11163,7 +11215,7 @@ Camera:
   m_Curvature: {x: 2, y: 11}
   m_BarrelClipping: 0.25
   m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
+  m_SensorSize: {x: 70, y: 70}
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
@@ -11173,7 +11225,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 70
+  field of view: 26.991467
   orthographic: 0
   orthographic size: 5
   m_Depth: 0

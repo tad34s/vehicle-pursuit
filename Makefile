@@ -13,3 +13,12 @@ install-hooks: ## Install pre-commit hooks
 
 train:
 	uv run src/train.py
+
+test:
+	uv run src/test.py models/leader.onnx -f models/depth_net.onnx 
+
+test-c:
+	uv run src/test.py models/leader.onnx -f models/depth_net.onnx  -c
+
+dataset:
+	uv run src/test.py models/leader.onnx -f models/follower.onnx -c -d; uv run src/depth_net/utils/create_masks.py
